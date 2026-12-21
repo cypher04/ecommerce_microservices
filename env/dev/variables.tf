@@ -39,46 +39,46 @@ variable "aks_cluster_name" {
 }
 
 variable "admin_username" {
-    description = "Admin username for AKS cluster"
-    type        = string
+  description = "Admin username for AKS cluster"
+  type        = string
 }
 
 variable "admin_password" {
-    description = "Admin password for AKS cluster"
-    type        = string
-    sensitive   = true
+  description = "Admin password for AKS cluster"
+  type        = string
+  sensitive   = true
 }
 
 variable "db_host" {
-    description = "Hostname of the PostgreSQL database"
-    type        = string
+  description = "Hostname of the PostgreSQL database"
+  type        = string
 }
 
 variable "db_name" {
-    description = "Name of the PostgreSQL database"
-    type        = string
+  description = "Name of the PostgreSQL database"
+  type        = string
 }
 
 variable "db_user" {
-    description = "Username for the PostgreSQL database"
-    type        = string
+  description = "Username for the PostgreSQL database"
+  type        = string
 }
 
 variable "db_password" {
-    description = "Password for the PostgreSQL database"
-    type        = string
-    sensitive   = true
+  description = "Password for the PostgreSQL database"
+  type        = string
+  sensitive   = true
 }
 
 variable "vm_admin_name" {
-    description = "Admin username for virtual machines"
-    type        = string
+  description = "Admin username for virtual machines"
+  type        = string
 }
 
 variable "vm_admin_password" {
-    description = "Admin password for virtual machines"
-    type        = string
-    sensitive   = true
+  description = "Admin password for virtual machines"
+  type        = string
+  sensitive   = true
 }
 # variable "alb_principal_id" {
 #     description = "Principal ID of the user-assigned managed identity for Application Load Balancer"

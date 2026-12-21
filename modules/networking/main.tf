@@ -17,14 +17,13 @@ resource "azurerm_subnet" "database_subnet" {
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = [var.subnet_prefixes["database"]]
-  service_endpoints = ["Microsoft.Storage"]
   delegation {
-        name = "fs"
-        service_delegation {
-            name    = "Microsoft.DBforPostgreSQL/flexibleServers"
-            actions = ["Microsoft.Network/virtualNetworks/subnets/join/action"]
-        }
-         
+    name = "fs"
+    service_delegation {
+      name    = "Microsoft.DBforPostgreSQL/flexibleServers"
+      actions = ["Microsoft.Network/virtualNetworks/subnets/join/action"]
+    }
+
   }
 }
 
@@ -33,7 +32,7 @@ resource "azurerm_subnet" "aks_subnet" {
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = [var.subnet_prefixes["aks"]]
-  
+
   #   delegation {
   #   name = "aciDelegation"
   #   service_delegation {
@@ -48,7 +47,7 @@ resource "azurerm_subnet" "web_subnet" {
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = [var.subnet_prefixes["web"]]
-  
+
 }
 
 resource "azurerm_subnet" "agc_subnet" {
@@ -73,21 +72,3 @@ resource "azurerm_public_ip" "app_gateway_public_ip" {
   allocation_method   = "Static"
 
 }
-
-# resource "azurerm_lb" "aks_lb" {
-#   name                = "${var.resource_group_name}-aks-lb"
-#   location            = var.location
-#   resource_group_name = var.resource_group_name
-#   sku                 = "Standard"
-
-#   frontend_ip_configuration {
-#     name                 = "${var.resource_group_name}-aks-frontend"
-#     public_ip_address_id = azurerm_public_ip.app_gateway_public_ip.id
-#   }
-  
-# }
-
-# resource "azurerm_lb_backend_address_pool" "aks_backend" {
-#   name                = "${var.resource_group_name}-aks-backend"
-#   loadbalancer_id     = azurerm_lb.aks_lb.id
-# }

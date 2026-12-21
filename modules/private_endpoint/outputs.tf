@@ -3,5 +3,5 @@ output "virtual_network_link_name" {
 }
 
 output "private_dns_zone_id" {
-    value = azurerm_private_dns_zone.private_dns_zone.id
+  value = azurerm_private_dns_zone.private_dns_zone.id
 }

@@ -20,7 +20,7 @@ resource "azurerm_network_security_group" "database_nsg" {
 #   name                = "${var.resource_group_name}-agc-nsg"
 #   location            = var.location
 #   resource_group_name = var.resource_group_name
-  
+
 # }
 
 
@@ -52,18 +52,18 @@ resource "azurerm_subnet_network_security_group_association" "database_nsg_assoc
 
 
 resource "azurerm_network_security_rule" "allow_aks_to_db" {
-  name                        = "Allow_AKS_to_DB"
-  resource_group_name = var.resource_group_name
-  priority                    = 100
-  direction                   = "Inbound"
-  access                      = "Allow"
-  protocol                    = "Tcp"
-  source_port_range           = "*"
-  destination_port_range      = "5432"
+  name                         = "Allow_AKS_to_DB"
+  resource_group_name          = var.resource_group_name
+  priority                     = 100
+  direction                    = "Inbound"
+  access                       = "Allow"
+  protocol                     = "Tcp"
+  source_port_range            = "*"
+  destination_port_range       = "5432"
   source_address_prefixes      = [var.subnet_prefixes["aks"]]
   destination_address_prefixes = [var.subnet_prefixes["database"]]
-  network_security_group_name = azurerm_network_security_group.database_nsg.name
-  
+  network_security_group_name  = azurerm_network_security_group.database_nsg.name
+
 }
 
 # resource "azurerm_network_security_rule" "allow_web_to_aks" {
@@ -78,7 +78,7 @@ resource "azurerm_network_security_rule" "allow_aks_to_db" {
 #   source_address_prefixes      = [var.subnet_prefixes["agc"]]
 #   destination_address_prefixes = [var.subnet_prefixes["aks"]]
 #   network_security_group_name = azurerm_network_security_group.agc_nsg.name
-  
+
 # }
 
 # resource "azurerm_network_security_rule" "allow_appgw_health_probes" {
@@ -97,33 +97,33 @@ resource "azurerm_network_security_rule" "allow_aks_to_db" {
 # }
 
 resource "azurerm_network_security_rule" "deny_web_to_db" {
-  name                        = "Deny_Web_to_DB"
-  resource_group_name = var.resource_group_name
-  priority                    = 120
-  direction                   = "Inbound"
-  access                      = "Deny"
-  protocol                    = "Tcp"
-  source_port_range           = "*"
-  destination_port_range      = "5432"
+  name                         = "Deny_Web_to_DB"
+  resource_group_name          = var.resource_group_name
+  priority                     = 120
+  direction                    = "Inbound"
+  access                       = "Deny"
+  protocol                     = "Tcp"
+  source_port_range            = "*"
+  destination_port_range       = "5432"
   source_address_prefixes      = [var.subnet_prefixes["agc"]]
   destination_address_prefixes = [var.subnet_prefixes["database"]]
-  network_security_group_name = azurerm_network_security_group.database_nsg.name
-  
+  network_security_group_name  = azurerm_network_security_group.database_nsg.name
+
 }
 
 resource "azurerm_network_security_rule" "allow_database_to_aks" {
-  name                        = "Allow_DB_to_AKS"
-  resource_group_name = var.resource_group_name
-  priority                    = 130
-  direction                   = "Inbound"
-  access                      = "Allow"
-  protocol                    = "Tcp"
-  source_port_range           = "*"
-  destination_port_range      = "80-443"
+  name                         = "Allow_DB_to_AKS"
+  resource_group_name          = var.resource_group_name
+  priority                     = 130
+  direction                    = "Inbound"
+  access                       = "Allow"
+  protocol                     = "Tcp"
+  source_port_range            = "*"
+  destination_port_range       = "80-443"
   source_address_prefixes      = [var.subnet_prefixes["database"]]
   destination_address_prefixes = [var.subnet_prefixes["aks"]]
-  network_security_group_name = azurerm_network_security_group.aks_nsg.name
-  
+  network_security_group_name  = azurerm_network_security_group.aks_nsg.name
+
 }
 
 

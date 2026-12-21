@@ -2,7 +2,7 @@ resource "azurerm_container_registry" "ecommerce_acr" {
   name                = var.acr_name
   resource_group_name = var.resource_group_name
   location            = var.location
-  sku = "Premium"
+  sku                 = "Premium"
 }
 
 resource "azurerm_network_interface" "vm_nic" {
@@ -14,16 +14,16 @@ resource "azurerm_network_interface" "vm_nic" {
     subnet_id                     = var.subnet_ids["web"]
     private_ip_address_allocation = "Dynamic"
   }
-  
+
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
-  name                = "${var.resource_group_name}-vm"
-  resource_group_name = var.resource_group_name
-  location            = var.location
-  size                = "Standard_B1s"
-  admin_username      = var.vm_admin_name
-  admin_password      = var.vm_admin_password
+  name                  = "${var.resource_group_name}-vm"
+  resource_group_name   = var.resource_group_name
+  location              = var.location
+  size                  = "Standard_B1s"
+  admin_username        = var.vm_admin_name
+  admin_password        = var.vm_admin_password
   network_interface_ids = [azurerm_network_interface.vm_nic.id]
   os_disk {
     caching              = "ReadWrite"
