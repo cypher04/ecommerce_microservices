@@ -1,39 +1,43 @@
 resource "azurerm_kubernetes_cluster" "aks" {
-    name                = "ecommerce-aks-cluster"
-    location            = var.location
-    resource_group_name = var.resource_group_name
-    dns_prefix          = "ecommerceaks"
-    sku_tier = "Free"
-    oidc_issuer_enabled = true // This produces an OIDC issuer URL that can be used for federated identity with the ALB and AGC configuration manager
-    workload_identity_enabled = true
-    
-    default_node_pool {
-        name       = "default"
-        node_count = 1
-        vm_size    = "Standard_A2_v2"
-        vnet_subnet_id = var.subnet_ids["aks"]
-    }
-    
-    identity {
-        type = "SystemAssigned"
-    }
+  name                      = "ecommerce-aks-cluster"
+  location                  = var.location
+  resource_group_name       = var.resource_group_name
+  dns_prefix                = "ecommerceaks"
+  sku_tier                  = "Free"
+  oidc_issuer_enabled       = true // This produces an OIDC issuer URL that can be used for federated identity with the ALB and AGC configuration manager
+  workload_identity_enabled = true
+
+  default_node_pool {
+    name           = "default"
+    node_count     = 1
+    vm_size        = "Standard_A2_v2"
+    vnet_subnet_id = var.subnet_ids["aks"]
+  }
+
+  identity {
+    type = "SystemAssigned"
+  }
+
+  node_provisioning_profile {
+    mode = "Auto"
+  }
 
 
-        oms_agent {
-            log_analytics_workspace_id = var.log_analytics_id
-    }
+  oms_agent {
+    log_analytics_workspace_id = var.log_analytics_id
+  }
 
-    network_profile {
-        network_plugin = "azure"
-        service_cidr   = "10.2.0.0/16"
-        dns_service_ip = "10.2.0.10"
-    }
-    
-
-   }
+  network_profile {
+    network_plugin = "azure"
+    service_cidr   = "10.2.0.0/16"
+    dns_service_ip = "10.2.0.10"
+  }
 
 
-   resource "null_resource" "aks_get_credentials" {
+}
+
+
+resource "null_resource" "aks_get_credentials" {
   triggers = {
     cluster_id = azurerm_kubernetes_cluster.aks.id
   }
@@ -45,21 +49,21 @@ resource "azurerm_kubernetes_cluster" "aks" {
 
 
 resource "azurerm_kubernetes_cluster_node_pool" "node_pool" {
-    name                = "additional"
-    kubernetes_cluster_id = azurerm_kubernetes_cluster.aks.id
-    node_count         = 1
-    vm_size            = "Standard_A2_v2"
-    vnet_subnet_id = var.subnet_ids["aks"]
-    auto_scaling_enabled = true
-    min_count          = 1
-    max_count          = 3
+  name                  = "additional"
+  kubernetes_cluster_id = azurerm_kubernetes_cluster.aks.id
+  node_count            = 1
+  vm_size               = "Standard_A2_v2"
+  vnet_subnet_id        = var.subnet_ids["aks"]
+  auto_scaling_enabled  = true
+  min_count             = 1
+  max_count             = 3
 }
 
 
 resource "azurerm_role_assignment" "aks_acr_role" {
-    scope                = var.acr_id
-    role_definition_name = "AcrPull"
-    principal_id         = azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id
+  scope                = var.acr_id
+  role_definition_name = "AcrPull"
+  principal_id         = azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id
 }
 
 
@@ -81,19 +85,19 @@ resource "kubernetes_secret_v1" "postgres_secret" {
     name      = "basic-auth"
     namespace = kubernetes_namespace_v1.ecommerce_namespace.metadata[0].name
   }
-    data = {
-      admin_username = var.admin_username
-      admin_password = var.admin_password
-      DB_HOST   = var.db_host
-      DB_NAME   = var.db_name
-      DB_PASSWORD = var.db_password
-      DB_USER = var.db_user
-      DB_PORT = "5432"
+  data = {
+    admin_username = var.admin_username
+    admin_password = var.admin_password
+    DB_HOST        = var.db_host
+    DB_NAME        = var.db_name
+    DB_PASSWORD    = var.db_password
+    DB_USER        = var.db_user
+    DB_PORT        = "5432"
 
-    }
+  }
 
-    type = "Opaque"
-  
+  type = "Opaque"
+
 }
 
 
