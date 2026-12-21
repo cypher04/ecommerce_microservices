@@ -1,27 +1,27 @@
 output "aks_cluster_id" {
-    value = azurerm_kubernetes_cluster.aks.id
+  value = azurerm_kubernetes_cluster.aks.id
 }
 
 output "aks_cluster_name" {
-    value = azurerm_kubernetes_cluster.aks.name
+  value = azurerm_kubernetes_cluster.aks.name
 }
 
 output "client_certificate" {
-    value = azurerm_kubernetes_cluster.aks.kube_config.0.client_certificate
+  value = azurerm_kubernetes_cluster.aks.kube_config.0.client_certificate
 }
 
 output "client_key" {
-    value = azurerm_kubernetes_cluster.aks.kube_config.0.client_key
+  value = azurerm_kubernetes_cluster.aks.kube_config.0.client_key
 }
 
 output "cluster_ca_certificate" {
-    value = azurerm_kubernetes_cluster.aks.kube_config.0.cluster_ca_certificate
+  value = azurerm_kubernetes_cluster.aks.kube_config.0.cluster_ca_certificate
 }
 
 output "host" {
-    value = azurerm_kubernetes_cluster.aks.kube_config.0.host
+  value = azurerm_kubernetes_cluster.aks.kube_config.0.host
 }
 
 output "oidc_issuer_url" {
-    value = azurerm_kubernetes_cluster.aks.oidc_issuer_url
+  value = azurerm_kubernetes_cluster.aks.oidc_issuer_url
 }

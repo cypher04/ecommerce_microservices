@@ -9,33 +9,33 @@ variable "location" {
 }
 
 variable "admin_username" {
-    description = "The administrator username for the PostgreSQL flexible server."
-    type        = string
+  description = "The administrator username for the PostgreSQL flexible server."
+  type        = string
 }
 
 variable "admin_password" {
-    description = "The administrator password for the PostgreSQL flexible server."
-    type        = string
-    sensitive   = true
+  description = "The administrator password for the PostgreSQL flexible server."
+  type        = string
+  sensitive   = true
 }
 
 variable "subnet_prefixes" {
-    description = "The address prefixes for the subnet."
-    type        = map(string)
+  description = "The address prefixes for the subnet."
+  type        = map(string)
 }
 
 variable "subnet_ids" {
-    description = "The IDs of the subnets for the PostgreSQL flexible server."
-    type        = map(string)
+  description = "The IDs of the subnets for the PostgreSQL flexible server."
+  type        = map(string)
 }
 
 variable "private_dns_zone_id" {
-    description = "The ID of the private DNS zone for the PostgreSQL flexible server."
-    type        = string
+  description = "The ID of the private DNS zone for the PostgreSQL flexible server."
+  type        = string
 }
 
 variable "dbname" {
-    description = "The name of the PostgreSQL database to create."
-    type        = string
+  description = "The name of the PostgreSQL database to create."
+  type        = string
 }
 

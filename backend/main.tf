@@ -14,44 +14,44 @@ resource "azurerm_storage_account" "state_storage" {
   account_tier             = "Standard"
   account_replication_type = "LRS"
 
-    lifecycle {
-        prevent_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+
+  min_tls_version            = "TLS1_2"
+  https_traffic_only_enabled = true
+
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = 30
     }
-
-    min_tls_version = "TLS1_2"
-    https_traffic_only_enabled = true
-
-    blob_properties {
-      versioning_enabled = true
-
-      delete_retention_policy {
-        days = 30
-      }
-    }
+  }
 }
 
 resource "azurerm_storage_container" "state_container" {
-    name                  = "${var.project_name}${var.environment}-tfstate"
-    storage_account_name  = azurerm_storage_account.state_storage.name
-    container_access_type = "private"
-    }
+  name                  = "${var.project_name}${var.environment}-tfstate"
+  storage_account_name  = azurerm_storage_account.state_storage.name
+  container_access_type = "private"
+}
 
 
 variable "project_name" {
   description = "name of the project"
-  type = string
-  default = "ecommerceproject"
+  type        = string
+  default     = "ecommerceproject"
 }
 
 variable "environment" {
   description = "deployment environment (e.g., dev, prod)"
-  type = string
-    default = "dev"
+  type        = string
+  default     = "dev"
 }
 
 variable "location" {
   description = "name of the location"
-  type = string
-    default = "West Europe"
+  type        = string
+  default     = "West Europe"
 }
 
