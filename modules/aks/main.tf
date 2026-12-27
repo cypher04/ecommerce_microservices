@@ -19,10 +19,8 @@ resource "azurerm_kubernetes_cluster" "aks" {
   }
 
   node_provisioning_profile {
-    mode = "Auto"
+    
   }
-
-
   oms_agent {
     log_analytics_workspace_id = var.log_analytics_id
   }
